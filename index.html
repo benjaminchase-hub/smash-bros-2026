@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head>
       <title>tournament_analysis</title>
       <meta charset="utf-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="viewport" content="width=900, initial-scale=1.0">
       
       
       <style>
@@ -120,13 +120,13 @@ html body[for=html-export] .markdown-preview { padding: 2em !important; }
 </div>
 </div>
 <style>
-.intro-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 20px 0; }
-.sports-card { display: flex; flex-direction: column; border: 4px double #000; border-radius: 10px; overflow: hidden; background: #fff; color: #222; font-size: 0.85em; }
-.card-photo { aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; border-bottom: 4px double #C9A227; color: #686E75; overflow: hidden; }
+.intro-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 20px 0; }
+.sports-card { display: grid; grid-template-columns: 240px minmax(0, 1fr); grid-template-rows: auto auto 1fr; border: 4px double #000; border-radius: 10px; overflow: hidden; background: #fff; color: #222; font-size: 0.95em; }
+.card-photo { grid-column: 1; grid-row: 1 / -1; display: flex; align-items: center; justify-content: center; border-right: 4px double #C9A227; color: #686E75; overflow: hidden; }
 .card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.card-name { padding: 8px 10px 0; font-weight: 700; font-size: 1.1em; text-align: center; }
-.card-nick { padding: 0 10px 8px; text-align: center; font-style: italic; color: #686E75; border-bottom: 1px solid #000; }
-.card-stats { margin: 0; padding: 6px 10px 10px; }
+.card-name { grid-column: 2; padding: 10px 14px 0; font-weight: 700; font-size: 1.3em; text-align: left; }
+.card-nick { grid-column: 2; padding: 0 14px 8px; text-align: left; font-style: italic; color: #686E75; border-bottom: 1px solid #000; }
+.card-stats { grid-column: 2; margin: 0; padding: 6px 14px 10px; }
 .sports-card .card-stats > div { display: grid !important; grid-template-columns: 8.5em minmax(0, 1fr); column-gap: 8px; align-items: baseline; padding: 3px 0; border-bottom: 1px solid #000; }
 .sports-card .card-stats dt { grid-column: 1; margin: 0; padding: 0; font-weight: 700; font-style: normal; text-align: left; float: none; width: auto; }
 .sports-card .card-stats dd { grid-column: 2; margin: 0; padding: 0; text-align: right; float: none; width: auto; overflow-wrap: anywhere; }
@@ -147,7 +147,7 @@ aside.match-highlights li { margin: 4px 0; }
 <p>We collected a plethora of data throughout the tournament, which allows us to quantify character performances and distribute awards. We here at Chase Games don't settle for anything less than rigor to the point of excess, so buckle your seatbelts.</p>
 <h2 id="theoretical-framework">Theoretical Framework </h2>
 <style>
-div.framework-section { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; align-items: center; }
+div.framework-section { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; align-items: center; }
 div.framework-section img { width: 100%; height: auto; border: 1px solid rgba(128,128,128,0.35); border-radius: 10px; box-sizing: border-box; }
 </style>
 <div class="framework-section">
@@ -236,7 +236,8 @@ div.perf-wrap th:nth-child(2), div.perf-wrap td:nth-child(2) { width: 10%; }
 div.perf-wrap th:nth-child(3), div.perf-wrap td:nth-child(3) { width: 34%; }
 div.perf-wrap th:nth-child(4), div.perf-wrap td:nth-child(4) { width: 50%; }
 div.perf-wrap td:nth-child(3) { line-height: 3.6; }
-div.perf-wrap:not(.chal) tbody tr:nth-child(5) td:nth-child(3) { font-size: 1.25em; }
+div.perf-wrap td:nth-child(3) .katex, div.perf-wrap td:nth-child(3) .katex-html { white-space: nowrap !important; }
+div.perf-wrap:not(.chal) tbody tr:nth-child(5) td:nth-child(3) { font-size: 1.1em; }
 </style>
 <h2 id="challenge-components">Challenge Components </h2>
 <div class="perf-wrap chal">
@@ -288,7 +289,7 @@ div.perf-wrap:not(.chal) tbody tr:nth-child(5) td:nth-child(3) { font-size: 1.25
 div.example-row { display: block; margin: 28px 0; padding: 18px 22px 22px; border: 1px solid rgba(52,58,64,0.35); border-left: 5px solid #5B7DB1; border-radius: 10px; background: rgba(128,128,128,0.05); box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 div.example-row img { display: block; width: 75%; height: auto; margin: 0 auto; mix-blend-mode: multiply; }
 div.example-row h3 { margin: -18px -22px 16px; padding: 10px 16px; text-align: center; font-size: 1.35em; color: #E5E9F0; background: #3B4252; border-radius: 9px 9px 0 0; }
-div.match-summary-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 12px 0 20px; width: 100%; box-sizing: border-box; }
+div.match-summary-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0 20px; width: 100%; box-sizing: border-box; }
 div.match-summary-table { display: block; min-width: 0; width: 100%; box-sizing: border-box; border: 1px solid rgba(52,58,64,0.35); border-radius: 8px; overflow: hidden; }
 div.match-summary-table h3 { margin: 0; padding: 8px; text-align: center; background: rgba(128,128,128,0.08); font-size: 0.95em; }
 div.match-summary-table table { display: table !important; width: 100% !important; min-width: 100% !important; max-width: none !important; margin: 0 !important; border-collapse: collapse; table-layout: fixed; font-size: 0.72em; }
@@ -747,8 +748,10 @@ table.chars td.name { border-right-width: 1.5px; }
 <div class="stat-card"><div class="row tally-row" style="grid-template-columns: 1fr;"><span class="val">Ben's Little Mac: 🥈🥈 🥉🥉🥉</span></div></div>
 </div>
 <style>
-div.stat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
-div.stat-grid > div.stat-card:last-child:nth-child(3n+1) { grid-column: 2; }
+div.stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0 20px; }
+div.stat-grid > div.stat-card:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 4px); }
+div.stat-grid:has(> div.stat-card > .tally-row) { grid-template-columns: minmax(0, 1fr); }
+div.stat-grid:has(> div.stat-card > .tally-row) > div.stat-card:last-child:nth-child(odd) { grid-column: auto; justify-self: stretch; width: auto; }
 div.stat-card { display: flex; flex-direction: column; margin: 0; padding: 8px 10px; border: 1.5px solid rgba(128,128,128,0.45); border-radius: 10px; background: rgba(128,128,128,0.06); }
 div.stat-card h3 { margin: 0 0 4px; text-align: center; font-size: 0.9em; letter-spacing: 0.02em; }
 div.stat-card .row { flex: 1; display: grid; grid-template-columns: 1.6em auto 1fr; align-items: center; gap: 6px; padding: 3px 0; border-top: 1px solid rgba(128,128,128,0.25); font-size: 0.85em; line-height: 1.25; }
@@ -906,7 +909,7 @@ div.consolation-tally > div.stat-card:has(> .tally-row) { background: rgba(255,9
 </aside>
 <h1 id="overall-player-results">Overall Player Results </h1>
 <style>
-div.owner-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 12px 0 24px; }
+div.owner-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 12px 0 24px; }
 div.owner-card { border: 1px solid rgba(128,128,128,0.28); border-radius: 8px; padding: 8px; background: rgba(128,128,128,0.025); }
 div.owner-card img { display: block; width: 100%; height: auto; border-radius: 6px; }
 div.owner-card p { margin: 8px 2px 2px; line-height: 1.5; }
@@ -923,7 +926,6 @@ div.owner-podium .third { height: 430px; }
 div.owner-podium .first .podium-block { font-size: 1.8em; }
 div.owner-podium .second .podium-block { font-size: 1.35em; }
 div.owner-podium .third .podium-block { font-size: 1.15em; }
-@media (max-width: 700px) { div.owner-grid { grid-template-columns: 1fr; } }
 </style>
 <div class="owner-podium">
 <div class="owner-place second"><img src="images/ben.jpg" alt="Ben"><div class="podium-block"><span>🥈</span><strong>Ben</strong><em>"Tuxedo Tofu"</em></div></div>
@@ -968,7 +970,7 @@ table.stats td.bad mark { color: #8B1C1C; }
 div.stats-section { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; align-items: center; margin: 12px 0 24px; }
 div.stats-section.stats-full { grid-template-columns: minmax(0, 1fr); }
 div.stats-comment { font-size: 0.95em; line-height: 1.5}
-table.stats th { font-size: 1em; }
+table.stats th { font-size: 0.8em; }
 </style>
 <h2 align="center">All Matches</h2>
 <div class="stats-section stats-full">
@@ -1024,7 +1026,7 @@ table.stats th { font-size: 1em; }
 .standings-table td.adj { background: linear-gradient(90deg, rgba(75, 139, 210, 0.20) var(--pct), transparent var(--pct)); }
 .standings-table td.challenge { background: linear-gradient(90deg, rgba(210, 90, 90, 0.20) var(--pct), transparent var(--pct)); }
 .standings-wrap { display: none !important; }
-.metric-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+.metric-columns { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
 .metric-box { border: 1px solid rgba(128,128,128,0.28); border-radius: 8px; padding: 8px; background: rgba(128,128,128,0.025); }
 .metric-box h3 { margin: 0 0 6px; text-align: center; font-size: 1em; }
 .metric-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
@@ -1040,10 +1042,10 @@ table.stats th { font-size: 1em; }
 .final-viz-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
 .final-viz-grid figure { margin: 0; border: 1px solid rgba(128,128,128,0.22); border-radius: 8px; padding: 6px; background: #fff; }
 .final-viz-grid img { display: block; width: 100%; height: auto; }
-.character-second-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; margin-top: 14px; }
+.character-second-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; margin-top: 14px; }
 .character-second-row .metric-table tr { height: 17px; }
 .character-second-row .metric-table td { height: 17px; max-height: 17px; line-height: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.character-bottom-row { grid-template-columns: 1fr 1fr; }
+.character-bottom-row { grid-template-columns: minmax(0, 1fr); }
 .relative-wrap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; }
 .relative-wrap > .relative-table { display: table !important; width: 100% !important; max-width: none !important; min-width: 0; margin: 0 !important; border-collapse: collapse; table-layout: fixed; font-size: 0.72em; }
 .relative-table th { padding: 4px 5px; background: #343A40; color: #fff; text-align: center; overflow-wrap: anywhere; }
@@ -1052,12 +1054,10 @@ table.stats th { font-size: 1em; }
 .relative-table td.value { text-align: right; font-variant-numeric: tabular-nums; }
 .relative-table td.pos { background: linear-gradient(90deg, rgba(75,139,210,0.18) var(--pct), transparent var(--pct)); }
 .relative-table td.neg { background: linear-gradient(90deg, rgba(210,90,90,0.18) var(--pct), transparent var(--pct)); }
-@media (max-width: 1100px) { .metric-columns { grid-template-columns: 1fr; } }
-@media (max-width: 700px) { .metric-inner, .relative-wrap { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <h1 id="tournament-highlights">Tournament Highlights </h1>
 <style>
-div.highlight-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 20px; }
+div.highlight-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 12px 0 20px; }
 div.highlight-card { border: 1px solid rgba(128,128,128,0.28); border-radius: 8px; padding: 12px; background: rgba(128,128,128,0.025); }
 div.highlight-card h3 { display: flex; align-items: center; justify-content: space-between; margin: -12px -12px 6px; padding: 8px 12px; line-height: 1.2; border-bottom: 1px solid rgba(128,128,128,0.28); }
 div.highlight-card.analytical h3 { background: rgba(173,216,230,0.35); }
@@ -1106,4 +1106,16 @@ div.highlight-card .highlight-matches { font-weight: 700; }
     
     
   
+<style>
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img { max-width: 100%; height: auto; }
+.katex-display { overflow: visible; }
+pre { max-width: 100%; overflow-x: auto; }
+</style>
+<script>
+/* Below 900px the whole page scales down instead of reflowing, so every layout keeps its proportions. Phones use the width=900 viewport meta to scale natively (zoom stays 1); narrow desktop windows use CSS zoom. */
+var isTouch = matchMedia("(pointer: coarse)").matches;
+function fitPage() { var w = document.documentElement.clientWidth; var z = isTouch ? 1 : Math.min(1, w / 900); document.body.style.zoom = z < 1 ? z : ""; }
+window.addEventListener("resize", fitPage); fitPage();
+</script>
     </body></html>
